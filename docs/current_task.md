@@ -23,88 +23,69 @@ production PyPI with a 0.x.0 (no dev) version number
 
 - Stage 1 (drop 3.9, add 3.14, default 3.12) is committed and green in every
   repository.
-- Stage 2 (typing, tooling, dependency and documentation refactor) is complete
-  for the umbrella. The remaining repositories follow in dependency order.
+- Stage 2 (typing, tooling, dependency and documentation refactor) is
+  committed and green in every repository, in dependency order: umbrella ->
+  core -> workflow -> data -> knowledge -> analysis -> discovery -> whatif ->
+  research -> zenodo-sync.
 - Umbrella round-2 items landed: UTF-8 gate invocation, `extra_index_url`,
   `-ExistingOnly`, PEP 639 licence metadata, isort capped below 9, the legacy
   `setup_venv.ps1` removed, and an ecosystem co-install CI job.
+- Package round-2 items landed in every repository: PEP 604/585 typing with
+  mypy at 3.12, SPEC 0 dependency floors and badge, refreshed `pre-commit`
+  pins, and documentation that refers to 3.10-3.14 only.
+- Umbrella `setup_dev_env` landed and `--check` passes: the shared
+  `venv/py312` and `venv/py314` import every package, including
+  `zenodo-sync`.
+- Next: the manual stable `0.x.0` releases on production PyPI in the same
+  dependency order. Releasing `causaliq-analysis` clears the matplotlib 3.14
+  blocker for `causaliq-discovery` and `causaliq-research`.
 
 ---
 
-## Known issues and round-2 backlog
+## Round-2 backlog (resolved)
 
-### isort 9 skips non-ASCII files on Windows (deferred)
+### isort 9 skipped non-ASCII files on Windows (resolved)
 
-Every repository that declares `isort>=5.10.0` without an upper bound (the
-umbrella, core, workflow, analysis, discovery, whatif, research and
-zenodo-sync) now resolves isort 9.x. isort 9 reads and writes files using the
-process locale encoding, which is `cp1252` on a default Windows install, so a
-source file containing non-ASCII text (`→`, `α`, `🎉`) cannot be encoded and
-is skipped with a warning:
+isort 9 reads and writes files using the process locale encoding, which is
+`cp1252` on a default Windows install, so a source file containing non-ASCII
+text (`→`, `α`, `🎉`) could not be encoded and was skipped with a warning:
 
 ```text
 UserWarning: Unable to parse file tests\unit\graph\test_graph.py due to
 'charmap' codec can't encode character '\u2192' in position 111
 ```
 
-`causaliq-data` and `causaliq-knowledge` are unaffected because they pin
-`isort>=5.10.0,<9.0.0`. The check still exits 0, so the gate passes, but on
-Windows those files are not import-checked and `check_ci.ps1 -Fix` leaves them
-unsorted while reporting success. Linux and macOS use a UTF-8 locale, so the
-matrix still checks the files; the gap is Windows-only.
+The check still exited 0, so the gate passed while Windows left those files
+unchecked and `check_ci.ps1 -Fix` left them unsorted. `causaliq-data` and
+`causaliq-knowledge` were unaffected because they already capped isort below
+9.
 
-Verified locally:
+Resolved as one change, in the umbrella first and then per package:
 
-```powershell
-$py = '.\venv\py312\Scripts\python.exe'
+1. the gate runs its tools as `python -X utf8 -m <tool>`
+   (`devtools/steps.py::_module_command`);
+2. the shared CI job sets `PYTHONUTF8: "1"` beside `PYTHONIOENCODING`;
+3. every package caps isort below 9 (`isort>=5.10.0,<9.0.0`) and
+   `pre-commit` pins isort 8.0.1.
 
-# warning, exit 0 (file skipped)
-& $py -m isort --check-only tests\unit\graph\test_graph.py
+### Other round-2 items (resolved)
 
-# no warning, exit 0 (file checked)
-& $py -X utf8 -m isort --check-only tests\unit\graph\test_graph.py
-```
-
-Immediate local workaround: `$env:PYTHONUTF8 = '1'` before running the gate.
-
-Round-2 fix, as one change:
-
-1. run the gate's tools in UTF-8 mode: `devtools/steps.py::_module_command`
-   returns `(sys.executable, "-X", "utf8", "-m", module, *paths)`, with
-   `tests/unit/test_steps.py` updated to match;
-2. set `PYTHONUTF8: "1"` in the shared CI job environment, beside
-   `PYTHONIOENCODING`;
-3. decide the isort bound deliberately: adopt 9 everywhere (with 1 and 2) or
-   cap every package below 9 like `causaliq-data`, rather than leaving the
-   ecosystem split.
-
-### Other deferred items
-
-- `causaliq-workflow`: remove the `sys.version_info >= (3, 10)` entry-point
-  branch in `registry.py` and its Python 3.9 mock test.
-- `scripts/setup_venv.ps1`: legacy single-environment script, hard-coded to
-  3.11. `-Install` in `CONTRIBUTING.md` and the package READMEs abbreviates
-  the generated `-InstallOnly`, so it skips missing environments instead of
-  creating them.
-- `scripts/setup-env.ps1` and CI disagree on package indexes. CI passes
-  `extra-index-url: https://test.pypi.org/simple/` (workflow, data,
-  knowledge, analysis, discovery), where the dev builds live
-  (`causaliq-core 0.8.0.devN`, `causaliq-workflow 0.6.0.devN`; they are not
-  on production PyPI), but the generated setup script installs
-  `-e ".[extras]"` against production PyPI only. A from-scratch venv rebuild
-  therefore fails with "Could not find a version that satisfies the
-  requirement causaliq-core>=0.8.0.dev16", while pre-existing venvs keep
-  working because the dev builds are already installed. Add an
-  `extra_index_url` key to `[tool.causaliq]` (empty for core, whatif and
-  zenodo-sync) that the template passes to pip, so a clean clone and a clean
-  CI job resolve identically. Workaround meanwhile:
-  `$env:PIP_EXTRA_INDEX_URL = 'https://test.pypi.org/simple/'`. The mismatch
-  disappears once the stable 0.x.0 releases satisfy the dev pins.
-- Provenance: keep the commit-hash reference (status quo), which costs a
+- `causaliq-workflow`: the `sys.version_info >= (3, 10)` entry-point branch
+  in `registry.py` and its Python 3.9 mock test are removed.
+- `scripts/setup_venv.ps1`: removed everywhere; `scripts/setup-env.ps1` is
+  the only environment script. `-InstallOnly` is now `-ExistingOnly`, so an
+  abbreviated `-Install` can no longer match it and skip a missing
+  environment.
+- Package indexes: `extra_index_url` in `[tool.causaliq]` is passed to pip by
+  the generated setup script. It is `https://test.pypi.org/simple/` in
+  workflow, data, knowledge, analysis, discovery and research, and empty in
+  the umbrella, core, whatif and zenodo-sync, so a clean clone and a clean CI
+  job resolve identically.
+- Packaging metadata: `license = "MIT"` (SPDX) with `license-files`, the MIT
+  classifier dropped, SPEC 0 dependency floors and the SPEC 0 badge in every
+  package README.
+- Provenance: the commit-hash reference is kept (status quo), which costs a
   second umbrella commit per tooling change.
-- Dependency and tooling versions: SPEC 0 minimums and badge; replace
-  `license = {text = "MIT"}` with an SPDX string in `causaliq` and
-  `zenodo-sync` (setuptools drops support on 2027-02-18).
 
 ---
 
@@ -113,52 +94,44 @@ Round-2 fix, as one change:
 Stage 1 is committed in every repository: `requires-python` is `>=3.10`, the
 environments and CI matrices cover 3.10-3.14, 3.12 is the default, the docs
 refer to 3.10-3.14, and the generated scripts are pinned to the umbrella
-commit that carries the change. Every package gate passes on Python 3.14
-except `causaliq-discovery` (see below).
+commit that carries the change. Every package gate passes on Python 3.14.
 
 Order remains: umbrella -> core -> workflow -> data -> knowledge -> analysis
 -> discovery -> whatif -> research -> zenodo-sync.
 
-### First steps in the new session
+### Stage 2 sequence (completed)
 
-1. Push the stage 1 commits and confirm CI is green on 3.10-3.14 for every
+1. Stage 1 commits were pushed and CI is green on 3.10-3.14 for every
    repository (3.10 runs on `ubuntu-24.04` via `legacy-python-versions`).
-2. Confirm the local environment strategy (below) and create the shared
-   environments before touching code.
-3. Clear the `causaliq-discovery` 3.14 item so the baseline is fully green.
-4. Change the umbrella first: the tooling items regenerate every package's
-   scripts, so they must land before the per-package work.
-5. Then one repository at a time, in dependency order, one commit each.
+2. The hybrid local environment strategy (below) was adopted and the shared
+   environments were created before touching code.
+3. The `causaliq-discovery` 3.14 item was cleared so the baseline is fully
+   green (see below).
+4. The umbrella change landed first: the tooling items regenerate every
+   package's scripts, so they preceded the per-package work.
+5. Each repository then followed in dependency order, one commit each.
 
-### Outstanding before stage 2 starts
+### `causaliq-discovery` on 3.14 (resolved)
 
-`causaliq-discovery` on 3.14 (local `venv\py314` and its CI job) fails while
-pip tries to build matplotlib. The published `causaliq-analysis 0.5.0.dev6`
-still pins `matplotlib<3.10,>=3.9`, and matplotlib 3.9 has no cp314 wheel, so
-pip falls back to a source build. CI shows the failure on macOS and Windows
-while generating matplotlib's metadata; only ubuntu passes, because its image
-carries the FreeType and libpng build dependencies. Three ways to clear it, in
-increasing permanence:
+`causaliq-discovery` on 3.14 (local `venv\py314` and its CI job) failed while
+pip tried to build matplotlib. The published `causaliq-analysis 0.5.0.dev6`
+still pinned `matplotlib<3.10,>=3.9`, and matplotlib 3.9 has no cp314 wheel,
+so pip fell back to a source build. CI showed the failure on macOS and Windows
+while generating matplotlib's metadata; only ubuntu passed, because its image
+carries the FreeType and libpng build dependencies.
 
-1. publish a new `causaliq-analysis` dev build with the corrected pin (for
-   example `0.5.0.dev7`); discovery needs no change, and the next CI run
-   resolves it because `>=0.5.0.dev5` prefers the newer build;
-2. for local work, install the sibling packages editable before the extras;
-3. release `causaliq-analysis 0.5.0` (pin already
-   `matplotlib>=3.10.7,<3.11`) before discovery and research - the permanent
-   fix, and it follows the release order.
+Resolved by publishing `causaliq-analysis 0.5.0.dev7` with the corrected
+`matplotlib>=3.10.7,<3.11` pin: discovery needed no change, and the next CI
+run resolved the newer build because `>=0.5.0.dev5` prefers it. The stable
+`causaliq-analysis 0.5.0` release makes the fix permanent and follows the
+release order. `causaliq-research` depended on analysis as well and is clear
+for the same reason.
 
-`causaliq-research` depends on analysis as well, so its 3.14 job would fail
-the same way once its workflow is re-enabled.
+The manual recipe for a package-local 3.14 environment is no longer needed:
+the shared `venv/py314` carries every sibling package installed editable, and
+`scripts/setup_dev_env.py --check` confirms it.
 
-```powershell
-$py = '.\venv\py314\Scripts\python.exe'
-& $py -m pip install -e ..\causaliq-core -e ..\causaliq-workflow `
-    -e ..\causaliq-data -e ..\causaliq-knowledge -e ..\causaliq-analysis
-& $py -m pip install -e ".[dev,test,docs]"
-```
-
-### Scope
+### Scope (delivered)
 
 1. Remove the 3.9 workarounds: workflow's `sys.version_info >= (3, 10)`
    entry-point branch and its mocked 3.9 test; the `scipy-stubs`
@@ -196,7 +169,7 @@ $py = '.\venv\py314\Scripts\python.exe'
    any remaining pre-3.10 statements in READMEs and user guides, leaving
    historical CHANGELOG entries alone.
 
-### Local environment strategy (confirm before coding)
+### Local environment strategy (adopted: hybrid)
 
 Every repository currently keeps `venv\py310` ... `venv\py314` - fifty
 environments - each installing the package editable with the dev, test and
@@ -284,7 +257,7 @@ repository's code - without forcing one environment per repository.
 
 ---
 
-## Task: setup_dev_env (Hat 1 - umbrella development environments)
+## Task: setup_dev_env (Hat 1 - completed)
 
 A new capability, separate from stage 2 and to be completed first: it makes
 the shared development environments reproducible. Implement it as its own

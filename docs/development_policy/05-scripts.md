@@ -260,4 +260,7 @@ measurement started (`module-not-measured`).
 3. Update this page.
 4. Run the umbrella gate and commit.
 5. Regenerate each package from the committed reference, one repository per
-   commit, and run its gate before the change is committed.
+   commit, and run its gate before the change is committed. Regenerate
+   `causaliq-repo-template` in the same pass, with a repository-local
+   environment: it seeds every new repository, so stale tooling there
+   propagates across the ecosystem.

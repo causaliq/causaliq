@@ -263,4 +263,7 @@ measurement started (`module-not-measured`).
    commit, and run its gate before the change is committed. Regenerate
    `causaliq-repo-template` in the same pass, with a repository-local
    environment: it seeds every new repository, so stale tooling there
-   propagates across the ecosystem.
+   propagates across the ecosystem. When the change touches `templates.py`,
+   run the umbrella's `scripts/sync.py` against each target, because a
+   package's own copy renders with the templates it already carries and the
+   generated scripts would otherwise lag by one round.

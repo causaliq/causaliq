@@ -55,6 +55,19 @@ def test_setup_env_passes_the_extra_index() -> None:
     assert "$index = @()" not in script
 
 
+def test_setup_env_checks_the_interpreter_after_creation() -> None:
+    """Detect a missing interpreter only when creation was attempted.
+
+    A fresh PowerShell process leaves ``$LASTEXITCODE`` unset, which makes
+    ``$LASTEXITCODE -ne 0`` true.  Checking it outside the creation branch
+    therefore skipped installation for environments that already existed.
+    """
+    script = templates.setup_env_ps1(make_config())
+
+    assert "\n        if ($LASTEXITCODE -ne 0) {" in script
+    assert "\n    if ($LASTEXITCODE -ne 0) {" not in script
+
+
 def test_publish_uses_distribution_and_package() -> None:
     """The publish script targets the declared distribution and package."""
     script = templates.build_and_publish_ps1(make_config())

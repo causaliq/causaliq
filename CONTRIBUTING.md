@@ -58,13 +58,16 @@ PowerShell wrapper forwards every switch to the Python gate.
 
 2. **Set up the development environment**:
    ```bash
-   # Windows - create all Python environments and install package
+   # Windows - create all Python environments and install the package
    .\scripts\setup-env.ps1
-   
-   # Or step by step:
-   .\scripts\setup-env.ps1                  # Create environments only
-   .\scripts\setup-env.ps1 -ExistingOnly     # Install package
+
+   # Re-install the package and dependencies into existing environments
+   .\scripts\setup-env.ps1 -ExistingOnly
    ```
+
+   `-ExistingOnly` never creates a missing environment, so run the plain
+   form first. Both forms install the package; the difference is whether
+   missing environments are created or skipped.
 
 3. **Activate your development environment**:
    ```bash

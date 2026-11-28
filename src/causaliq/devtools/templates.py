@@ -68,10 +68,10 @@ foreach ($key in $Environments.Keys) {
     if (-not (Test-Path $envPath)) {
         Write-Host "Creating $envPath (Python $version)"
         py -$version -m venv $envPath
-    }
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "Python $version is not available; skipped"
-        continue
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Python $version is not available; skipped"
+            continue
+        }
     }
     $python = "$envPath\\Scripts\\python.exe"
 @@EXTRA_INDEX@@

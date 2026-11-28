@@ -213,6 +213,8 @@ archival formats suitable for Zenodo publication.
 - **Integration tests**: Cross-project compatibility
 - **Performance tests**: Scalability benchmarks
 - **Reproducibility tests**: Result consistency validation
+- **Co-installability**: Every published distribution resolved in one
+  environment, dispatched by hand while the ecosystem is pre-release
 
 ### Documentation Standards
 - **API documentation**: OpenAPI specifications

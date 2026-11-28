@@ -1,12 +1,16 @@
 # Co-installability gate for users who install several CausalIQ packages.
-# The packages are currently published to Test PyPI only; switch the index
-# to production PyPI once the stable 0.x.0 releases exist.
+#
+# PARKED (2026-11-30): the gate cannot pass yet - causaliq-discovery and
+# causaliq-whatif have no published distribution - and causaliq-research is a
+# repository-only research project that is never published, so it is not part
+# of the installed set. It is only dispatched by hand, so no run can start
+# without a maintainer asking for one.
+# The packages are currently published to Test PyPI; switch the index to
+# production PyPI once the stable 0.x.0 releases exist.
 name: Ecosystem co-install
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1'
 
 jobs:
   install:
@@ -17,6 +21,50 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Report which distributions are published
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.error
+          import urllib.request
+
+          distribution_names = [
+              "causaliq-core",
+              "causaliq-workflow",
+              "causaliq-data",
+              "causaliq-knowledge",
+              "causaliq-analysis",
+              "causaliq-discovery",
+              "causaliq-whatif",
+              "zenodo-sync",
+          ]
+          index_urls = [
+              "https://test.pypi.org/pypi/{name}/json",
+              "https://pypi.org/pypi/{name}/json",
+          ]
+
+          missing = []
+          for name in distribution_names:
+              versions = []
+              for index_url in index_urls:
+                  try:
+                      with urllib.request.urlopen(
+                          index_url.format(name=name), timeout=30
+                      ) as response:
+                          payload = json.load(response)
+                          versions.append(payload["info"]["version"])
+                  except urllib.error.URLError:
+                      versions.append("missing")
+              print(f"{name}: {' / '.join(versions)}")
+              if all(version == "missing" for version in versions):
+                  missing.append(name)
+
+          if missing:
+              raise SystemExit(
+                  "Gate parked: no published distribution for "
+                  + ", ".join(missing)
+              )
+          PY
       - name: Install every CausalIQ package in one resolution
         run: >-
           python -m pip install --upgrade pip &&
@@ -25,7 +73,7 @@ jobs:
           --extra-index-url https://pypi.org/simple/
           causaliq-core causaliq-workflow causaliq-data
           causaliq-knowledge causaliq-analysis causaliq-discovery
-          causaliq-whatif causaliq-research zenodo-sync
+          causaliq-whatif zenodo-sync
       - name: Import each package
         run: |
           python - <<'PY'
@@ -39,7 +87,6 @@ jobs:
               "causaliq_analysis",
               "causaliq_discovery",
               "causaliq_whatif",
-              "causaliq_research",
               "zenodo_sync",
           ]
           for name in packages:

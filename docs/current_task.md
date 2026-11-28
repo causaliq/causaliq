@@ -29,7 +29,11 @@ production PyPI with a 0.x.0 (no dev) version number
   research -> zenodo-sync.
 - Umbrella round-2 items landed: UTF-8 gate invocation, `extra_index_url`,
   `-ExistingOnly`, PEP 639 licence metadata, isort capped below 9, the legacy
-  `setup_venv.ps1` removed, and an ecosystem co-install CI job.
+  `setup_venv.ps1` removed, and an ecosystem co-install gate that is dispatched
+  manually.
+- The ecosystem co-install gate is parked until `causaliq-discovery` and
+  `causaliq-whatif` are published: it has no schedule, and
+  `causaliq-research` is excluded because it is never published.
 - Package round-2 items landed in every repository: PEP 604/585 typing with
   mypy at 3.12, SPEC 0 dependency floors and badge, refreshed `pre-commit`
   pins, and documentation that refers to 3.10-3.14 only.
@@ -38,11 +42,34 @@ production PyPI with a 0.x.0 (no dev) version number
   `zenodo-sync`.
 - Next: the manual stable `0.x.0` releases on production PyPI in the same
   dependency order. Releasing `causaliq-analysis` clears the matplotlib 3.14
-  blocker for `causaliq-discovery` and `causaliq-research`.
+  blocker for `causaliq-discovery`.
 
 ---
 
 ## Round-2 backlog (resolved)
+
+### Ecosystem co-install gate ran on a schedule (resolved)
+
+The gate added in `a7fc1db` carried `schedule: - cron: '0 6 * * 1'`, so it
+started itself every Monday at 06:00 UTC. The first tick after that commit
+(2026-11-30) began at 06:04 and failed with no commit involved: the job
+installs nine distributions and `causaliq-discovery`, `causaliq-whatif` and
+`causaliq-research` are published on neither Test PyPI nor PyPI, so pip had
+nothing to resolve. No workflow should start unless a maintainer actions it,
+and the local gate plus CI on push are the record.
+
+The schedule is removed, so the gate is dispatched by hand only, and
+`causaliq-research` is dropped from both the install and the import lists: it
+is a repository-only research project that is never published, so a set
+containing it can never resolve. A "Report which distributions are published"
+step now names the missing distributions and stops with one line, which keeps
+a manual dispatch informative while the gate is parked.
+
+Re-enable the full check by dispatching the workflow once `causaliq-discovery`
+and `causaliq-whatif` are published, and drop the readiness step when the
+whole published set resolves, imports and passes `pip check`. Not decided
+here, as a separate task: whether the gate should pass `--pre` while the
+ecosystem is pre-release, or resolve CausalIQ names from a single index.
 
 ### isort 9 skipped non-ASCII files on Windows (resolved)
 
@@ -163,7 +190,9 @@ the shared `venv/py314` carries every sibling package installed editable, and
 7. CI gap: nothing checks that the packages are co-installable at their
    released versions, which is what users of several packages do. Add one job
    that installs the whole ecosystem from the index into a single
-   environment.
+   environment. Landed as `.github/workflows/ecosystem.yml` and parked on
+   2026-11-30 (see the resolved entry in the round-2 backlog): dispatched by
+   hand, and `causaliq-research` excluded because it is never published.
 8. Documentation: close the "Adopt SPEC 0 minimum dependency versions and
    badge" roadmap item when 4 lands and refresh the badges then, and remove
    any remaining pre-3.10 statements in READMEs and user guides, leaving

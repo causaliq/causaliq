@@ -1,4 +1,4 @@
-# generated from causaliq@a7fc1db88992da9d8accb50690aa204212bd3d00 src/causaliq/devtools/templates.py - do not edit
+# generated from causaliq@70636fae2d2bad6c3ee5028ba59e3554667f2e10 src/causaliq/devtools/templates.py - do not edit
 # Usage: .\scripts\setup-env.ps1 [-ExistingOnly] [-Help]
 param(
     [switch]$ExistingOnly,
@@ -29,10 +29,10 @@ foreach ($key in $Environments.Keys) {
     if (-not (Test-Path $envPath)) {
         Write-Host "Creating $envPath (Python $version)"
         py -$version -m venv $envPath
-    }
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "Python $version is not available; skipped"
-        continue
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Python $version is not available; skipped"
+            continue
+        }
     }
     $python = "$envPath\Scripts\python.exe"
     $index = @()

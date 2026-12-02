@@ -84,8 +84,15 @@ python scripts/setup_dev_env.py --check  # confirm both are complete
 ```
 
 Both environments install every package editable in one resolution, so a
-local change is visible from every repository. The command derives its
-locations from the checkout and reads no environment variables; see
+local change is visible from every repository. They also carry each package's
+`docs` extra, so documentation builds run from them as well:
+
+```bash
+..\causaliq\venv\py312\Scripts\python.exe -m mkdocs build
+```
+
+`setup_dev_env.py` derives its locations from the checkout and reads no
+environment variables; see
 [Development Scripts](docs/development_policy/05-scripts.md#shared-development-environments)
 for the switches and caveats.
 

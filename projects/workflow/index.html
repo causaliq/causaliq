@@ -1005,6 +1005,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Future Directions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-result-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✔️ Workflow Result Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧵 Parallel Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1519,6 +1547,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Tooling Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../current_task/" class="md-nav__link">
         
   
@@ -1656,6 +1712,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Future Directions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-result-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✔️ Workflow Result Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧵 Parallel Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1691,7 +1775,8 @@
 
 <h1 id="causaliq-workflow">🤖 CausalIQ Workflow<a class="headerlink" href="#causaliq-workflow" title="Permanent link">&para;</a></h1>
 <p>The CausalIQ Workflow framework provides a comprehensive solution for designing, executing, and reproducing causal discovery experiments at scale. Using a GitHub Actions-inspired YAML syntax, it enables researchers to conduct rigorous, reproducible studies while managing complex experimental configurations.</p>
-<p><strong>Current Version</strong>: v0.5.0</p>
+<p><strong>Current Version</strong>: v0.8.0</p>
+<p>Last updated: December 1, 2026</p>
 <p><strong>Quick Links:</strong></p>
 <ul>
 <li><a href="https://causaliq.github.io/causaliq-workflow/">📖 Full Documentation</a></li>
@@ -1701,7 +1786,7 @@
 <h3 id="workflow-orchestration">🔄 Workflow Orchestration<a class="headerlink" href="#workflow-orchestration" title="Permanent link">&para;</a></h3>
 <p>GitHub Actions-inspired YAML workflows with matrix expansion for systematic parameter sweeps, multi-step sequential execution, and template variable validation.</p>
 <h3 id="action-framework">⚡ Action Framework<a class="headerlink" href="#action-framework" title="Permanent link">&para;</a></h3>
-<p>Three formalised action patterns — CREATE, UPDATE, and AGGREGATE — with conservative execution that automatically skips completed work. Use <code>--mode=force</code> to bypass skip checks.</p>
+<p>Three formalised action patterns — PRODUCE, MAP and AGGREGATE — with conservative execution that automatically skips completed work. Use <code>--mode=force</code> to bypass skip checks.</p>
 <h3 id="filter-expressions">🔍 Filter Expressions<a class="headerlink" href="#filter-expressions" title="Permanent link">&para;</a></h3>
 <p>Logical expressions evaluated against flattened entry metadata, with template variable resolution, <code>random()</code> sampling, and relaxed numeric suffix matching (k, M, G, T).</p>
 <h3 id="workflow-caching">💾 Workflow Caching<a class="headerlink" href="#workflow-caching" title="Permanent link">&para;</a></h3>
@@ -1709,12 +1794,14 @@
 <h3 id="plug-in-actions">🔌 Plug-in Actions<a class="headerlink" href="#plug-in-actions" title="Permanent link">&para;</a></h3>
 <p>Auto-discovery system for registering action providers from any CausalIQ package, with type-safe <code>ActionInput</code>/<code>ActionResult</code> interfaces built on causaliq-core.</p>
 <h2 id="future-directions">Future Directions<a class="headerlink" href="#future-directions" title="Permanent link">&para;</a></h2>
+<h3 id="workflow-result-validation">✔️ Workflow Result Validation<a class="headerlink" href="#workflow-result-validation" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Step output chaining</strong>: Step output references and cache restoration for resumable workflows</li>
-<li><strong>Dry and comparison runs</strong>: Runtime estimation and processing summaries</li>
-<li><strong>Discovery integration</strong>: Structure learning algorithms as workflow actions</li>
-<li><strong>CI testing</strong>: Workflow specification syntax validation</li>
-<li><strong>Distributed computing</strong>: Scalable parallel processing</li>
+<li>validation runs that check workflows reproduce results</li>
+</ul>
+<h3 id="parallel-execution">🧵 Parallel Execution<a class="headerlink" href="#parallel-execution" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Runtime estimation and processing summaries</li>
+<li>Scalable parallel processing</li>
 </ul>
 <h2 id="integration-with-ecosystem">Integration with Ecosystem<a class="headerlink" href="#integration-with-ecosystem" title="Permanent link">&para;</a></h2>
 <ul>

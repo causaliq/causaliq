@@ -822,7 +822,18 @@
   <a href="#metric-summarisation-summarise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📊 Metric Summarisation (summarise)
+        📦 Metric Summarisation (summarise)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publication-ready-chart-generation-plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Publication-ready chart generation (plot)
       
     </span>
   </a>
@@ -884,28 +895,6 @@
     <span class="md-ellipsis">
       
         🧠 LLM-assisted Graph Averaging
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publication-ready-chart-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Publication-ready chart generation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publication-ready-table-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ▦ Publication-ready table generation
       
     </span>
   </a>
@@ -1569,6 +1558,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Tooling Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../current_task/" class="md-nav__link">
         
   
@@ -1663,7 +1680,18 @@
   <a href="#metric-summarisation-summarise" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📊 Metric Summarisation (summarise)
+        📦 Metric Summarisation (summarise)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publication-ready-chart-generation-plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Publication-ready chart generation (plot)
       
     </span>
   </a>
@@ -1731,28 +1759,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#publication-ready-chart-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Publication-ready chart generation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publication-ready-table-generation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ▦ Publication-ready table generation
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1792,8 +1798,9 @@
 <h1 id="causaliq-analysis-project">� CausalIQ Analysis Project<a class="headerlink" href="#causaliq-analysis-project" title="Permanent link">&para;</a></h1>
 <p>The CausalIQ Analysis project provides tools for analysing causal discovery
 results, including structural evaluation metrics, graph merging, optimal DAG
-extraction, and metric summarisation.</p>
-<p><strong>Current Version</strong>: v0.4.0</p>
+extraction, metric summarisation and production-ready tables and charts.</p>
+<p><strong>Current Version</strong>: v0.5.0</p>
+<p>Last updated: December 3, 2026</p>
 <p><strong>Quick Links:</strong></p>
 <ul>
 <li><a href="https://causaliq.github.io/causaliq-analysis/">📖 Full Documentation</a></li>
@@ -1801,29 +1808,25 @@ extraction, and metric summarisation.</p>
 </ul>
 <h2 id="key-features">Key Features<a class="headerlink" href="#key-features" title="Permanent link">&para;</a></h2>
 <h3 id="structural-evaluation-evaluate_graph">📏 Structural Evaluation (<code>evaluate_graph</code>)<a class="headerlink" href="#structural-evaluation-evaluate_graph" title="Permanent link">&para;</a></h3>
-<p>Compare learned graphs against ground truth using standard metrics (F1, precision, recall, SHD) and equivalence class metrics, with support for multiple graph formats. Available as CLI and workflow action.</p>
+<p>Compare learned graphs against ground truth using standard metrics (F1, precision, recall, SHD) and equivalence class metrics, with support for multiple graph formats.</p>
 <h3 id="optimal-dag-extraction-best_graph">🎯 Optimal DAG Extraction (<code>best_graph</code>)<a class="headerlink" href="#optimal-dag-extraction-best_graph" title="Permanent link">&para;</a></h3>
-<p>Extract the best DAG from a Probabilistic Dependency Graph using a greedy algorithm with configurable edge probability thresholds. Available as CLI and workflow action.</p>
-<h3 id="metric-summarisation-summarise">📊 Metric Summarisation (<code>summarise</code>)<a class="headerlink" href="#metric-summarisation-summarise" title="Permanent link">&para;</a></h3>
-<p>Aggregate metrics across experiments into publication-ready CSV tables with configurable summary statistics and filter expressions. Available as CLI and workflow action.</p>
+<p>Extract the best DAG from a Probabilistic Dependency Graph using a greedy algorithm with configurable edge probability thresholds.</p>
+<h3 id="metric-summarisation-summarise">📦 Metric Summarisation (<code>summarise</code>)<a class="headerlink" href="#metric-summarisation-summarise" title="Permanent link">&para;</a></h3>
+<p>Aggregate metrics across experiments into publication-ready CSV, MD or LaTeX tables with configurable summary statistics and filter expressions. </p>
+<h3 id="publication-ready-chart-generation-plot">📊 Publication-ready chart generation (<code>plot</code>)<a class="headerlink" href="#publication-ready-chart-generation-plot" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Seaborn charts</strong> — flexible, standardised publication-ready chart generation</li>
+</ul>
 <h3 id="graph-merging-merge_graphs">🔗 Graph Merging (<code>merge_graphs</code>)<a class="headerlink" href="#graph-merging-merge_graphs" title="Permanent link">&para;</a></h3>
-<p>Combine multiple learned graphs into a single PDG using average, noisy-OR, or max strategies with optional metadata-driven weights. Available as CLI and workflow action.</p>
+<p>Combine multiple learned graphs into a single PDG using average, noisy-OR, or max strategies with optional metadata-driven weights.action.</p>
 <h3 id="trace-migration-migrate_trace">🔄 Trace Migration (<code>migrate_trace</code>)<a class="headerlink" href="#trace-migration-migrate_trace" title="Permanent link">&para;</a></h3>
-<p>Convert legacy experiment traces (pickle format) to modern GraphML and JSON metadata, with filtering by sample size and seeds. Available as CLI and workflow action.</p>
+<p>Convert legacy experiment traces (pickle format) to modern GraphML and JSON metadata, with filtering by sample size and seeds.</p>
 <h3 id="foundation-metrics">📐 Foundation Metrics<a class="headerlink" href="#foundation-metrics" title="Permanent link">&para;</a></h3>
 <p>CausalIQ and Bayesys structural graph metrics and KL divergence metric.</p>
 <h2 id="upcoming-key-innovations">Upcoming Key Innovations<a class="headerlink" href="#upcoming-key-innovations" title="Permanent link">&para;</a></h2>
 <h3 id="llm-assisted-graph-averaging">🧠 LLM-assisted Graph Averaging<a class="headerlink" href="#llm-assisted-graph-averaging" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Uncertain or conflicting edges</strong> — resolved using LLM queries</li>
-</ul>
-<h3 id="publication-ready-chart-generation">📊 Publication-ready chart generation<a class="headerlink" href="#publication-ready-chart-generation" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Seaborn charts</strong> — flexible, standardised publication-ready chart generation</li>
-</ul>
-<h3 id="publication-ready-table-generation">▦ Publication-ready table generation<a class="headerlink" href="#publication-ready-table-generation" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>LaTeX tables</strong> — converts tabular analysis data into publication-ready LaTeX tables</li>
 </ul>
 <h2 id="integration-with-causaliq-ecosystem">Integration with CausalIQ Ecosystem<a class="headerlink" href="#integration-with-causaliq-ecosystem" title="Permanent link">&para;</a></h2>
 <ul>

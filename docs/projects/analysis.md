@@ -2,9 +2,11 @@
 
 The CausalIQ Analysis project provides tools for analysing causal discovery
 results, including structural evaluation metrics, graph merging, optimal DAG
-extraction, and metric summarisation.
+extraction, metric summarisation and production-ready tables and charts.
 
-**Current Version**: v0.4.0
+**Current Version**: v0.5.0
+
+Last updated: December 3, 2026
 
 **Quick Links:**
 
@@ -13,20 +15,25 @@ extraction, and metric summarisation.
 
 ## Key Features
 
+
 ### 📏 Structural Evaluation (`evaluate_graph`)
-Compare learned graphs against ground truth using standard metrics (F1, precision, recall, SHD) and equivalence class metrics, with support for multiple graph formats. Available as CLI and workflow action.
+Compare learned graphs against ground truth using standard metrics (F1, precision, recall, SHD) and equivalence class metrics, with support for multiple graph formats.
 
 ### 🎯 Optimal DAG Extraction (`best_graph`)
-Extract the best DAG from a Probabilistic Dependency Graph using a greedy algorithm with configurable edge probability thresholds. Available as CLI and workflow action.
+Extract the best DAG from a Probabilistic Dependency Graph using a greedy algorithm with configurable edge probability thresholds.
 
-### 📊 Metric Summarisation (`summarise`)
-Aggregate metrics across experiments into publication-ready CSV tables with configurable summary statistics and filter expressions. Available as CLI and workflow action.
+### 📦 Metric Summarisation (`summarise`)
+Aggregate metrics across experiments into publication-ready CSV, MD or LaTeX tables with configurable summary statistics and filter expressions. 
+
+### 📊 Publication-ready chart generation (`plot`)
+- **Seaborn charts** — flexible, standardised publication-ready chart generation
+
 
 ### 🔗 Graph Merging (`merge_graphs`)
-Combine multiple learned graphs into a single PDG using average, noisy-OR, or max strategies with optional metadata-driven weights. Available as CLI and workflow action.
+Combine multiple learned graphs into a single PDG using average, noisy-OR, or max strategies with optional metadata-driven weights.action.
 
 ### 🔄 Trace Migration (`migrate_trace`)
-Convert legacy experiment traces (pickle format) to modern GraphML and JSON metadata, with filtering by sample size and seeds. Available as CLI and workflow action.
+Convert legacy experiment traces (pickle format) to modern GraphML and JSON metadata, with filtering by sample size and seeds.
 
 ### 📐 Foundation Metrics
 CausalIQ and Bayesys structural graph metrics and KL divergence metric.
@@ -36,11 +43,6 @@ CausalIQ and Bayesys structural graph metrics and KL divergence metric.
 ### 🧠 LLM-assisted Graph Averaging
 - **Uncertain or conflicting edges** — resolved using LLM queries
 
-### 📊 Publication-ready chart generation
-- **Seaborn charts** — flexible, standardised publication-ready chart generation
-
-### ▦ Publication-ready table generation
-- **LaTeX tables** — converts tabular analysis data into publication-ready LaTeX tables
 
 ## Integration with CausalIQ Ecosystem
 

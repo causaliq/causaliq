@@ -2,7 +2,9 @@
 
 The CausalIQ Knowledge project represents a novel approach to causal discovery by combining the traditional statistical structure learning algorithms with the contextual understanding and reasoning capabilities of Large Language Models. This integration enables more interpretable, domain-aware, and human-friendly causal discovery workflows.
 
-**Current Version**: v0.6.0
+**Current Version**: v0.7.0.dev1
+
+Last updated: December 3, 2026
 
 **Quick Links:**
 
@@ -21,6 +23,10 @@ SQLite-based query and response caching for stable, reproducible LLM experiments
 Lightweight LLM integration using direct vendor APIs via `httpx` — no LiteLLM or LangChain wrappers — for full control and easy debugging.
 
 ## Future Directions
+
+### 💧Causal Leakage
+
+- Analysis of **causal leakage** in context files to support current and future LLM-assisted causal discovery
 
 ### 🤝 Human Engagement
 - **Natural language constraints**: Specify domain knowledge in plain English

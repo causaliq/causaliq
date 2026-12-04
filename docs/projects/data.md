@@ -2,7 +2,9 @@
 
 The CausalIQ Data project provides the data handling, statistical testing, and scoring infrastructure that causal discovery requires. It delivers plug-in data adapters, comprehensive score functions, and conditional independence tests used by structure learning algorithms.
 
-**Current Version**: v0.3.0
+**Current Version**: v0.4.0.dev1
+
+Last updated: December 3, 2026
 
 **Quick Links:**
 
@@ -25,22 +27,25 @@ Data cleaning utilities, BNFit interface for Bayesian Network parameter fitting,
 
 ## Future Directions
 
+### 🥗 Mixed Variable Types
+
+- Support for mixed continuous/discrete variable type networks with supporting score/CI functions
+
+### 〰️ Noise Generation
+
+- Synthetic noise to inject into data: missing values, latent confounders, value errors etc.
+
 ### 🧩 Plugin Architecture
 - **Third-party integration**: Ability to use these data capabilities in third-party structure learning algorithms so that comparisons are based on a common scoring or conditional independence framework
 
 ### 🏛️ Stability Integration
 - **Stable scores**: Stable resolution of equal-score situations for unstable algorithms (e.g. Tabu)
 
-### 🧠 LLM-assisted Causal Discovery
-- **Data context**: Data values and variable names as context for LLM-assisted causal discovery
-- **Knowledge integration**: Incorporation of LLM and human expertise in scores and priors via CausalIQ Knowledge
 
 ### ⚡ Optimised Performance
 - **GPU data provider**: Support for optimised data handling on GPU hardware
 - **Intelligent data scanning**: Reduce number of full-row data scans
 
-### 🎲 Enhanced Distribution Support
-- **Mixed types**: Scores and independence tests supporting mixtures of continuous and categorical variables
 
 ## Integration with CausalIQ Ecosystem
 

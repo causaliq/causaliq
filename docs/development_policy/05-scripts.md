@@ -105,10 +105,23 @@ python scripts/setup_dev_env.py --check    # verify them
 python scripts/setup_dev_env.py --dry-run  # show the commands only
 ```
 
+`shared_extras` includes `docs`, so every environment also carries the
+documentation toolchain a package declares, including the MkDocs Python
+handler. Documentation is therefore built from a shared environment, from
+the repository whose `mkdocs.yml` is being built:
+
+```powershell
+& ..\causaliq\venv\py312\Scripts\python.exe -m mkdocs build
+```
+
+The `docs` extra requires Python 3.11 or later, so an environment created for
+Python 3.10 skips the handler by environment marker; documentation builds use
+the default Python 3.12 environment.
+
 | Switch | Effect |
 | ------ | ------ |
 | `--python 3.12 ...` | versions to manage, repeatable |
-| `--extras dev,test` | extras to install, intersected with each package |
+| `--extras dev,test,docs` | extras to install, intersected with each package; defaults to `shared_extras` |
 | `--repo NAME=PATH` | add or replace a discovered repository |
 | `--install-only` | install into existing environments; a missing one fails loudly |
 | `--recreate` | pass `--clear` to `python -m venv` for the managed environments |

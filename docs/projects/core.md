@@ -2,14 +2,16 @@
 
 The CausalIQ Core project provides the foundational infrastructure shared across the CausalIQ ecosystem. It contains graph classes, Bayesian Network support, caching infrastructure, and the action provider framework that enables workflow integration.
 
-**Current Version**: v0.7.0
+**Current Version**: v0.8.0
+
+Last updated: December 2, 2026
 
 **Quick Links:**
 
 - [📖 Full Documentation](https://causaliq.github.io/causaliq-core/)
 - [💻 Repository](https://github.com/causaliq/causaliq-core)
 
-## Key Components
+## Key Features
 
 ### 📊 Graph Classes
 Typed graph representations — DAG, PDAG, PDG (probabilistic), and SDG (undirected) — with conversion utilities, validation, and I/O support for Tetrad CSV, Bayesys CSV, and GraphML formats.
@@ -28,6 +30,16 @@ Safe expression evaluation against cache entry metadata, supporting logical filt
 
 ### 🛠️ Utilities
 Shared cross-cutting concerns including stable cross-platform RNG, mathematical helpers, timing tools, environment detection, and enhanced enumerations.
+
+### 🔩Language Integration
+
+R and Java language integrations to call other PGM packages e.g. bnlearn, Tetrad
+
+## 🚀 Future Features
+
+### 📄 YAML PGM Definitions
+
+- YAML-based definitions of DAGs, CPDAGs, MAGs, PAGs, BNs, IDs, DBNs, DIDs, SCMs etc.
 
 ## Usage Across Ecosystem
 

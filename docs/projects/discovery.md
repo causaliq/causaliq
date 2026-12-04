@@ -1,6 +1,10 @@
 # 🔍 CausalIQ Discovery
 
-CausalIQ Discovery provides advanced algorithms for learning causal structures from data and human & LLM-derived knowledge.
+CausalIQ Discovery provides advanced algorithms for learning causal structures from data, optionally integrating human & LLM-derived knowledge.
+
+**Current Version**: v0.1.0.dev1 - Foundation Algorithms
+
+Last updated: 03 December 2026
 
 **Quick Links:**
 
@@ -8,10 +12,24 @@ CausalIQ Discovery provides advanced algorithms for learning causal structures f
  - [💻 Repository](https://github.com/causaliq/causaliq-discovery)
  - 🚀 Quick Start - coming soon
 
-## 🚀 Proposed Features
+## Key Features
 
-- score-based **HC** and **Tabu** algorithms
-- Support for **discrete and continuous** data types
+### 🎯 Score-based algorithms
+- `hc-stable` and `tabu-stable`
+- `hc` and `tabu` from `bnlearn`
+- `fges` from `tetrad`
+
+### ✂️ Constraint-based algorithms
+- `gs`, `iiamb` and `pc-stable` from `bnlearn`
+
+### 🧬 Hybrid algorithms
+- `h2pc` and `mmhc` from `bnlearn`
+
+
+
+## Upcoming Features
+
+- Support for mixed **discrete and continuous** data types
 - **Stability enhancements** so that results not dependent on arbitrary artifacts of the data (e.g. variable order)
 - **Active learning** whereby algorithm can dynamically request knowledge in areas of uncertainty.
 

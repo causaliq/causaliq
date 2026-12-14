@@ -12,31 +12,31 @@
         <meta name="author" content="CausalIQ Research">
       
       
-        <link rel="canonical" href="https://causaliq.github.io/causaliq/research/">
+        <link rel="canonical" href="https://causaliq.org/learn/discovery/llms/benchmark-leakage/">
       
       
-        <link rel="prev" href="..">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="causal-discovery/">
+        <link rel="next" href="../../../../projects/">
       
       
         
       
       
-      <link rel="icon" href="../assets/images/favicon.png">
+      <link rel="icon" href="../../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Research Overview - CausalIQ</title>
+        <title>Benchmark Leakage - CausalIQ</title>
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,9 +55,9 @@
       
     
     
-      <link rel="stylesheet" href="../css/mkdocs.css">
+      <link rel="stylesheet" href="../../../../css/mkdocs.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -92,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-overview" class="md-skip">
+        <a href="#evaluating-llms-on-causal-discovery-benchmark-leakage" class="md-skip">
           Skip to content
         </a>
       
@@ -108,7 +108,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="CausalIQ" class="md-header__button md-logo" aria-label="CausalIQ" data-md-component="logo">
+    <a href="../../../.." title="CausalIQ" class="md-header__button md-logo" aria-label="CausalIQ" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.5 17c-.14 0-.26 0-.39.04L17.5 13.8c.45-.45.75-1.09.75-1.8a2.5 2.5 0 0 0-2.5-2.5c-.14 0-.25 0-.4.04L13.74 6.3c.47-.46.76-1.09.76-1.8a2.5 2.5 0 0 0-5 0c0 .7.29 1.34.76 1.79L8.65 9.54c-.15-.04-.26-.04-.4-.04a2.5 2.5 0 0 0-2.5 2.5c0 .71.29 1.34.75 1.79l-1.61 3.25C4.76 17 4.64 17 4.5 17a2.5 2.5 0 0 0 0 5A2.5 2.5 0 0 0 7 19.5c0-.7-.29-1.34-.76-1.79l1.62-3.25c.14.04.26.04.39.04s.25 0 .38-.04l1.63 3.25c-.47.45-.76 1.09-.76 1.79a2.5 2.5 0 0 0 5 0A2.5 2.5 0 0 0 12 17c-.13 0-.26 0-.39.04L10 13.8c.45-.45.75-1.09.75-1.8 0-.7-.29-1.33-.75-1.79l1.61-3.25c.13.04.26.04.39.04s.26 0 .39-.04L14 10.21a2.5 2.5 0 0 0 1.75 4.29c.13 0 .25 0 .38-.04l1.63 3.25c-.47.45-.76 1.09-.76 1.79a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0-2.5-2.5m-15 3.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m8.5-1c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1M7.25 12c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1M11 4.5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1m3.75 7.5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1m4.75 8.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1"/></svg>
@@ -128,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Research Overview
+              Benchmark Leakage
             
           </span>
         </div>
@@ -238,7 +238,7 @@
   
   
     <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
+      <a href="../../../.." class="md-tabs__link">
         
   
   
@@ -261,11 +261,11 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../../../" class="md-tabs__link">
           
   
   
-  Research
+  Learn
 
         </a>
       </li>
@@ -281,11 +281,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../projects/" class="md-tabs__link">
+        <a href="../../../../projects/" class="md-tabs__link">
           
   
   
-  Projects
+  Software
 
         </a>
       </li>
@@ -299,13 +299,13 @@
   
   
     <li class="md-tabs__item">
-      <a href="../papers/" class="md-tabs__link">
+      <a href="../../../../papers/" class="md-tabs__link">
         
   
   
     
   
-  Publications
+  Research
 
       </a>
     </li>
@@ -320,31 +320,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../about/" class="md-tabs__link">
+        <a href="../../../../about/" class="md-tabs__link">
           
   
   
   About
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../development_policy/" class="md-tabs__link">
-          
-  
-  
-  Development
 
         </a>
       </li>
@@ -380,7 +360,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="CausalIQ" class="md-nav__button md-logo" aria-label="CausalIQ" data-md-component="logo">
+    <a href="../../../.." title="CausalIQ" class="md-nav__button md-logo" aria-label="CausalIQ" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.5 17c-.14 0-.26 0-.39.04L17.5 13.8c.45-.45.75-1.09.75-1.8a2.5 2.5 0 0 0-2.5-2.5c-.14 0-.25 0-.4.04L13.74 6.3c.47-.46.76-1.09.76-1.8a2.5 2.5 0 0 0-5 0c0 .7.29 1.34.76 1.79L8.65 9.54c-.15-.04-.26-.04-.4-.04a2.5 2.5 0 0 0-2.5 2.5c0 .71.29 1.34.75 1.79l-1.61 3.25C4.76 17 4.64 17 4.5 17a2.5 2.5 0 0 0 0 5A2.5 2.5 0 0 0 7 19.5c0-.7-.29-1.34-.76-1.79l1.62-3.25c.14.04.26.04.39.04s.25 0 .38-.04l1.63 3.25c-.47.45-.76 1.09-.76 1.79a2.5 2.5 0 0 0 5 0A2.5 2.5 0 0 0 12 17c-.13 0-.26 0-.39.04L10 13.8c.45-.45.75-1.09.75-1.8 0-.7-.29-1.33-.75-1.79l1.61-3.25c.13.04.26.04.39.04s.26 0 .39-.04L14 10.21a2.5 2.5 0 0 0 1.75 4.29c.13 0 .25 0 .38-.04l1.63 3.25c-.47.45-.76 1.09-.76 1.79a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0-2.5-2.5m-15 3.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m8.5-1c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1M7.25 12c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1M11 4.5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1m3.75 7.5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1m4.75 8.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1"/></svg>
@@ -410,7 +390,7 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="../../../.." class="md-nav__link">
         
   
   
@@ -465,7 +445,7 @@
   <span class="md-ellipsis">
     
   
-    Research
+    Learn
   
 
     
@@ -481,11 +461,243 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Research
+    Learn
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acting in an uncertain world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models of the World
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Models of the World
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pgms/bayesian-networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Causal Discovery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Causal Discovery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is Causal Discovery?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLMs in Causal Discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -510,7 +722,7 @@
   <span class="md-ellipsis">
     
   
-    Research Overview
+    Benchmark Leakage
   
 
     
@@ -528,7 +740,7 @@
   <span class="md-ellipsis">
     
   
-    Research Overview
+    Benchmark Leakage
   
 
     
@@ -556,60 +768,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-research-areas" class="md-nav__link">
+  <a href="#why-evaluation-is-the-hard-part" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Research Areas
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Core Research Areas">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#causal-discovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Causal Discovery
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bayesian-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bayesian Networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#llm-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LLM Integration
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#research-philosophy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Research Philosophy
+        Why evaluation is the hard part
       
     </span>
   </a>
@@ -617,71 +779,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#methodological-innovations" class="md-nav__link">
+  <a href="#what-causal-leakage-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Methodological Innovations
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Methodological Innovations">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hybrid-statistical-ai-approaches" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hybrid Statistical-AI Approaches
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#stability-and-uncertainty-analysis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stability and Uncertainty Analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scalable-algorithms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scalable Algorithms
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#domain-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Domain Integration
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#applications" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Applications
+        What causal leakage is
       
     </span>
   </a>
@@ -689,10 +790,87 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#future-directions" class="md-nav__link">
+  <a href="#four-leakage-channels" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Future Directions
+        Four leakage channels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detecting-leakage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting leakage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preventing-leakage-by-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preventing leakage by design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-confound-you-cannot-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The confound you cannot remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-leakage-aware-evaluation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A leakage-aware evaluation checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-and-open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits and open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key papers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
       
     </span>
   </a>
@@ -708,85 +886,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="causal-discovery/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Causal Discovery
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="bayesian-networks/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Bayesian Networks
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="llm-integration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    LLMs in Causal Discovery
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -819,9 +921,7 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
@@ -831,7 +931,7 @@
   <span class="md-ellipsis">
     
   
-    Projects
+    Software
   
 
     
@@ -847,7 +947,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Projects
+    Software
   
 
           </label>
@@ -860,7 +960,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/" class="md-nav__link">
+      <a href="../../../../projects/" class="md-nav__link">
         
   
   
@@ -888,7 +988,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/ecosystem_roadmap/" class="md-nav__link">
+      <a href="../../../../projects/ecosystem_roadmap/" class="md-nav__link">
         
   
   
@@ -916,7 +1016,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/analysis/" class="md-nav__link">
+      <a href="../../../../projects/analysis/" class="md-nav__link">
         
   
   
@@ -944,7 +1044,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/core/" class="md-nav__link">
+      <a href="../../../../projects/core/" class="md-nav__link">
         
   
   
@@ -972,7 +1072,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/data/" class="md-nav__link">
+      <a href="../../../../projects/data/" class="md-nav__link">
         
   
   
@@ -1000,7 +1100,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/discovery/" class="md-nav__link">
+      <a href="../../../../projects/discovery/" class="md-nav__link">
         
   
   
@@ -1028,7 +1128,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/knowledge/" class="md-nav__link">
+      <a href="../../../../projects/knowledge/" class="md-nav__link">
         
   
   
@@ -1056,7 +1156,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/workflow/" class="md-nav__link">
+      <a href="../../../../projects/workflow/" class="md-nav__link">
         
   
   
@@ -1084,7 +1184,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/zenodo/" class="md-nav__link">
+      <a href="../../../../projects/zenodo/" class="md-nav__link">
         
   
   
@@ -1112,7 +1212,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../projects/ecosystem_architecture/" class="md-nav__link">
+      <a href="../../../../projects/ecosystem_architecture/" class="md-nav__link">
         
   
   
@@ -1147,14 +1247,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../papers/" class="md-nav__link">
+      <a href="../../../../papers/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Publications
+    Research
   
 
     
@@ -1187,9 +1287,7 @@
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
@@ -1228,7 +1326,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../about/" class="md-nav__link">
+      <a href="../../../../about/" class="md-nav__link">
         
   
   
@@ -1256,7 +1354,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../about/development-methodology/" class="md-nav__link">
+      <a href="../../../../about/development-methodology/" class="md-nav__link">
         
   
   
@@ -1284,7 +1382,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../about/logos/" class="md-nav__link">
+      <a href="../../../../about/logos/" class="md-nav__link">
         
   
   
@@ -1292,319 +1390,6 @@
     
   
     Branding (in progress)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Development
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Development
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Development Policies
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/00-plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Plan Phase
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/01-code/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Coding
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/02-test-write/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Writing Tests
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/03-test-run/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Running Tests
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/04-docs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Documentation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../development_policy/05-scripts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Development Scripts
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../roadmap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Shared Tooling Roadmap
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../current_task/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Current task
   
 
     
@@ -1654,60 +1439,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-research-areas" class="md-nav__link">
+  <a href="#why-evaluation-is-the-hard-part" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Research Areas
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Core Research Areas">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#causal-discovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Causal Discovery
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bayesian-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bayesian Networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#llm-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LLM Integration
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#research-philosophy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Research Philosophy
+        Why evaluation is the hard part
       
     </span>
   </a>
@@ -1715,71 +1450,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#methodological-innovations" class="md-nav__link">
+  <a href="#what-causal-leakage-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Methodological Innovations
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Methodological Innovations">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#hybrid-statistical-ai-approaches" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hybrid Statistical-AI Approaches
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#stability-and-uncertainty-analysis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stability and Uncertainty Analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#scalable-algorithms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scalable Algorithms
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#domain-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Domain Integration
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#applications" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Applications
+        What causal leakage is
       
     </span>
   </a>
@@ -1787,10 +1461,87 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#future-directions" class="md-nav__link">
+  <a href="#four-leakage-channels" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Future Directions
+        Four leakage channels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detecting-leakage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting leakage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preventing-leakage-by-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preventing leakage by design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-confound-you-cannot-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The confound you cannot remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-leakage-aware-evaluation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A leakage-aware evaluation checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-and-open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits and open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key papers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further reading
       
     </span>
   </a>
@@ -1817,50 +1568,215 @@
   
 
 
-<h1 id="research-overview">Research Overview<a class="headerlink" href="#research-overview" title="Permanent link">&para;</a></h1>
-<p>This section provides accessible explanations of the key concepts, methods, and innovations in causal discovery research that form the foundation of the CausalIQ ecosystem.</p>
-<h2 id="core-research-areas">Core Research Areas<a class="headerlink" href="#core-research-areas" title="Permanent link">&para;</a></h2>
-<h3 id="causal-discovery"><a href="causal-discovery/">Causal Discovery</a><a class="headerlink" href="#causal-discovery" title="Permanent link">&para;</a></h3>
-<p>Understanding how to uncover causal relationships from observational data, including the fundamental challenges and modern algorithmic approaches.</p>
-<h3 id="bayesian-networks"><a href="bayesian-networks/">Bayesian Networks</a><a class="headerlink" href="#bayesian-networks" title="Permanent link">&para;</a></h3>
-<p>Graphical models that represent probabilistic relationships between variables, providing a framework for reasoning under uncertainty.</p>
-<h3 id="llm-integration"><a href="llm-integration/">LLM Integration</a><a class="headerlink" href="#llm-integration" title="Permanent link">&para;</a></h3>
-<p>Novel approaches for combining Large Language Models with traditional statistical methods to enhance causal reasoning and interpretation.</p>
-<h2 id="research-philosophy">Research Philosophy<a class="headerlink" href="#research-philosophy" title="Permanent link">&para;</a></h2>
-<p>The research presented here is guided by several key principles:</p>
-<p><strong>Statistical Rigour</strong>: All methods are grounded in solid mathematical foundations, with careful attention to assumptions and limitations.</p>
-<p><strong>Practical Applicability</strong>: While theoretically sound, the focus is on developing methods that solve real-world problems across multiple domains.</p>
-<p><strong>Interpretability</strong>: Emphasis on methods that provide clear, understandable insights into causal mechanisms rather than black-box predictions.</p>
-<p><strong>Reproducibility</strong>: All research follows open science principles with publicly available code, data, and comprehensive documentation.</p>
-<p><strong>Interdisciplinary Impact</strong>: Developing tools and methods that benefit researchers across domains, from medicine to economics to social sciences.</p>
-<h2 id="methodological-innovations">Methodological Innovations<a class="headerlink" href="#methodological-innovations" title="Permanent link">&para;</a></h2>
-<h3 id="hybrid-statistical-ai-approaches">Hybrid Statistical-AI Approaches<a class="headerlink" href="#hybrid-statistical-ai-approaches" title="Permanent link">&para;</a></h3>
-<p>Combining the precision of statistical algorithms with the contextual understanding of artificial intelligence to create more robust and interpretable causal discovery methods.</p>
-<h3 id="stability-and-uncertainty-analysis">Stability and Uncertainty Analysis<a class="headerlink" href="#stability-and-uncertainty-analysis" title="Permanent link">&para;</a></h3>
-<p>Developing comprehensive frameworks for assessing the reliability and uncertainty of discovered causal relationships through bootstrap analysis and sensitivity testing.</p>
-<h3 id="scalable-algorithms">Scalable Algorithms<a class="headerlink" href="#scalable-algorithms" title="Permanent link">&para;</a></h3>
-<p>Creating efficient implementations that can handle large variable sets and datasets while maintaining statistical validity.</p>
-<h3 id="domain-integration">Domain Integration<a class="headerlink" href="#domain-integration" title="Permanent link">&para;</a></h3>
-<p>Methods for incorporating domain knowledge and expert understanding into algorithmic causal discovery processes.</p>
-<h2 id="applications">Applications<a class="headerlink" href="#applications" title="Permanent link">&para;</a></h2>
-<p>The research has applications across numerous domains:</p>
+<h1 id="evaluating-llms-on-causal-discovery-benchmark-leakage">Evaluating LLMs on Causal Discovery: Benchmark Leakage<a class="headerlink" href="#evaluating-llms-on-causal-discovery-benchmark-leakage" title="Permanent link">&para;</a></h1>
+<p>A large language model can appear to discover causal structure without using
+the data at all: it may simply recall the graph from the paper that introduced
+the benchmark. This page explains that failure mode, how to detect it, and how
+to design an evaluation that separates reasoning from recall.</p>
+<h2 id="why-evaluation-is-the-hard-part">Why evaluation is the hard part<a class="headerlink" href="#why-evaluation-is-the-hard-part" title="Permanent link">&para;</a></h2>
+<p>Causal discovery is usually evaluated on a small set of named graphs - Asia,
+ALARM, Insurance, Child, Hailfinder and the Sachs protein-signalling network.
+Those graphs are genuinely useful: they are small, interpretable, have known
+ground truth and appear in every textbook and tool repository. The
+<a href="https://www.bnlearn.com/bnrepository/">bnlearn repository</a>, for example,
+publishes their structures, parameters and sample datasets.</p>
+<p>That visibility is also the problem. A model trained on the literature has
+seen these graphs, their variable names and often the exact evaluation
+protocols used to score them. When the evaluation prompt contains variable
+names such as <code>smoking</code>, <code>lung_cancer</code> and <code>pollution</code>, a model that remembers
+the Asia graph can emit the correct edges without extracting anything from the
+sample. Accuracy then measures recall of the benchmark, not discovery from
+data.</p>
+<p>The same asymmetry appears in the other direction. Jin et al. (2024) show that
+language models perform close to chance on a pure correlation-to-causation
+task, and that fine-tuned models generalise poorly when variable names and
+phrasings are perturbed. Kıcıman et al. (2023) argue the opposite conclusion
+for some tasks, and specifically address the memorisation objection by
+testing datasets created after the training cut-off. The disagreement is
+itself instructive: the answer depends on whether the evaluation can separate
+knowledge from recall.</p>
+<h2 id="what-causal-leakage-is">What causal leakage is<a class="headerlink" href="#what-causal-leakage-is" title="Permanent link">&para;</a></h2>
+<p>Causal leakage is any influence of memorised benchmark knowledge on a model's
+answer, in place of reasoning about the data or the semantics presented. It is
+not dishonesty by the model and not necessarily a flaw in the benchmark; it is
+a confound in the evaluation design.</p>
+<p>Three properties make the classic benchmarks especially leaky:</p>
 <ul>
-<li><strong>Medical Research</strong>: Understanding disease mechanisms and treatment effects</li>
-<li><strong>Policy Analysis</strong>: Evaluating the causal impact of interventions and policies  </li>
-<li><strong>Business Intelligence</strong>: Identifying the drivers of key performance metrics</li>
-<li><strong>Scientific Discovery</strong>: Uncovering causal mechanisms in natural and social phenomena</li>
-<li><strong>Machine Learning</strong>: Building more robust and interpretable AI systems</li>
+<li><strong>Their ground truth is published.</strong> The DAG for Asia or ALARM is a
+  canonical figure, reproduced in papers, lecture notes and documentation.</li>
+<li><strong>Their variable names are a fingerprint.</strong> A set of names identifies the
+  graph long before any data are examined.</li>
+<li><strong>Their datasets are published too.</strong> Sample data and parameters are
+  distributed with the tools, so a model can memorise statistics as well as
+  structure.</li>
 </ul>
-<h2 id="future-directions">Future Directions<a class="headerlink" href="#future-directions" title="Permanent link">&para;</a></h2>
-<p>Future research directions might include:</p>
+<h2 id="four-leakage-channels">Four leakage channels<a class="headerlink" href="#four-leakage-channels" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Structural recall from names.</strong> The model reconstructs the graph from the
+   variable names or the dataset identity, without using the sample.</li>
+<li><strong>Parametric recall.</strong> The model remembers correlations, parameters or
+   marginal distributions for a named benchmark.</li>
+<li><strong>Protocol recall.</strong> Prompts, answer keys, few-shot examples or leaderboard
+   results are present in the training data, so the expected output is part of
+   the input distribution.</li>
+<li><strong>Researcher-side leakage.</strong> The pipeline is selected, prompted or tuned on
+   the same benchmark used to report performance, so the reported score is
+   optimistic even without memorisation.</li>
+</ol>
+<p>Channel 4 is the one you control completely: it is a protocol discipline
+problem, not a property of the model.</p>
+<h2 id="detecting-leakage">Detecting leakage<a class="headerlink" href="#detecting-leakage" title="Permanent link">&para;</a></h2>
+<p>No single check proves contamination. The evidence is cumulative, and the
+strongest evaluations report several of these together.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What it reveals</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutral variable names</td>
+<td>Whether accuracy depends on recognising the benchmark</td>
+<td>Removes the legitimate semantic signal as well</td>
+</tr>
+<tr>
+<td>Synonyms or translations</td>
+<td>Separates identity recall from semantic knowledge</td>
+<td>Translation quality becomes a confound</td>
+</tr>
+<tr>
+<td>Variable-order permutation</td>
+<td>Order-sensitive memorisation</td>
+<td>Weak if the model is order-invariant</td>
+</tr>
+<tr>
+<td>Structure-preserving new graphs</td>
+<td>Reasoning on novel instances of the same family</td>
+<td>Generating them well is work</td>
+</tr>
+<tr>
+<td>Data-free probe</td>
+<td>Whether the data contribute anything at all</td>
+<td>A high score still needs interpreting</td>
+</tr>
+<tr>
+<td>Cross-model and version comparison</td>
+<td>Whether performance tracks training data</td>
+<td>Confounded by capability differences</td>
+</tr>
+<tr>
+<td>Perplexity and n-gram probes</td>
+<td>Direct evidence that benchmark text was seen</td>
+<td>Requires model access and care with baselines</td>
+</tr>
+<tr>
+<td>Temporal controls</td>
+<td>Models released before the benchmark cannot have memorised it</td>
+<td>Pretraining cut-offs are often undocumented</td>
+</tr>
+</tbody>
+</table>
+<p>A useful default is the <strong>name ablation</strong>: run the identical pipeline with the
+real variable names and with neutral labels, and treat the difference as the
+size of the benchmark-recognition effect.</p>
+<h2 id="preventing-leakage-by-design">Preventing leakage by design<a class="headerlink" href="#preventing-leakage-by-design" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Real-time Causal Discovery</strong>: Methods for learning causal relationships from streaming data</li>
-<li><strong>Federated Learning</strong>: Privacy-preserving causal discovery across distributed datasets</li>
-<li><strong>Multi-modal Integration</strong>: Incorporating text, images, and other data types into causal analysis</li>
-<li><strong>Automated Scientific Discovery</strong>: AI systems that can autonomously generate and test causal hypotheses</li>
+<li><strong>Generate benchmarks you control.</strong> Sample directed graphs from a stated
+  family, simulate data with known mechanisms, and keep the ground truth
+  unpublished. Memorisation cannot help on instances that did not exist when
+  the model was trained.</li>
+<li><strong>Obfuscate by default.</strong> Run the main evaluation with neutral variable
+  names and report the named variant as an ablation that measures the
+  domain-knowledge benefit.</li>
+<li><strong>Report both scores together.</strong> A single number hides the gap; a pair
+  makes the interpretation explicit and lets readers see how much of the
+  performance is recall.</li>
+<li><strong>Separate selection from reporting.</strong> Use a held-out or private benchmark
+  to choose prompts, models and pipelines, then report on a benchmark that
+  the selection never touched.</li>
+<li><strong>Pre-register the protocol.</strong> Fix the prompts, metrics, preprocessing and
+  the set of comparisons before looking at results; exploratory passes are
+  allowed, but they are not the reported experiment.</li>
+<li><strong>Publish the checks.</strong> Release prompts, scripts and a short transparency
+  note recording which benchmarks were used and how leakage was tested, in
+  the spirit of the transparency card proposed by Xu et al. (2024).</li>
 </ul>
-<hr />
-<p><em>This research aims to advance both the theoretical understanding and practical application of causal discovery, creating tools that help researchers across disciplines make more reliable inferences about the causal mechanisms underlying their data.</em></p>
+<h2 id="the-confound-you-cannot-remove">The confound you cannot remove<a class="headerlink" href="#the-confound-you-cannot-remove" title="Permanent link">&para;</a></h2>
+<p>Anonymising the variables removes the model's legitimate advantage. Domain
+knowledge read from semantics is exactly what an LLM is supposed to
+contribute, and a neutral label such as <code>X7</code> carries none of it.</p>
+<p>The honest framing separates two hypotheses:</p>
+<ul>
+<li><strong>H1, domain knowledge:</strong> the semantics of variable names help the model
+  propose plausible structure.</li>
+<li><strong>H2, memorisation:</strong> the identity of the benchmark lets the model reproduce
+  a published graph.</li>
+</ul>
+<p>A named evaluation cannot distinguish them, because it activates both. An
+anonymous evaluation estimates reasoning under weak semantics; the difference
+between the two estimates the recall component. Claiming (or denying) causal
+reasoning from a single named score is therefore unsupported, in either
+direction.</p>
+<h2 id="a-leakage-aware-evaluation-checklist">A leakage-aware evaluation checklist<a class="headerlink" href="#a-leakage-aware-evaluation-checklist" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Can the benchmark be identified from the prompt (names, order, file names)?</li>
+<li>Can the ground truth be reached from the names alone, without the data?</li>
+<li>Is accuracy reported for at least one anonymised variant?</li>
+<li>Is there a generated or held-out benchmark for model selection?</li>
+<li>Was the protocol fixed before the reported results were produced?</li>
+<li>Are prompts, scripts and answer keys released?</li>
+<li>Are results stable to paraphrasing and to variable-order permutation?</li>
+<li>Does the paper state which claim (H1 or H2) each experiment supports?</li>
+</ol>
+<h2 id="limits-and-open-questions">Limits and open questions<a class="headerlink" href="#limits-and-open-questions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Anonymisation changes the task.</strong> Lower accuracy under neutral names is
+  not proof of leakage; it may simply show that semantics were doing the work.</li>
+<li><strong>There is no definitive contamination test.</strong> Perplexity probes,
+  memorisation probes and ablations provide evidence, never certainty.</li>
+<li><strong>The classic benchmarks remain useful.</strong> The problem is the interpretation
+  of a score on them, not the validity of their graphs; comparability with
+  earlier work still has value.</li>
+<li><strong>Benchmarks age.</strong> Today's generated benchmark becomes tomorrow's published
+  ground truth, so a leakage check is a permanent part of the protocol rather
+  than a one-off correction.</li>
+<li><strong>contamination detection for causal discovery</strong> may require graph-aware tests rather than conventional text-based memorisation metrics.</li>
+</ul>
+<h2 id="key-papers">Key papers<a class="headerlink" href="#key-papers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><a href="../../../../library/2024/2024-xu-benchmark-leakage/">Xu et al. (2024)</a></strong>
+  — detects benchmark leakage from answer perplexity and 5-gram accuracy on
+  paraphrased reference versions, across 31 open-source LLMs; the gap between
+  a named benchmark and its rewritten versions is the measurement this page
+  recommends.</li>
+</ul>
+<h2 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Srivastava, Ashutosh, Lokesh Nagalapatti, Gautam Jajoo, Aniket Vashishtha, Parameswari Krishnamurthy, and Amit Sharma. "Realizing LLMs' Causal Potential Requires Science-Grounded, Novel Benchmarks." <a href="https://arxiv.org/abs/2510.16530">arXiv:2510.16530</a> (2025)</li>
+<li>Babakov, Nikolay, Ehud Reiter, and Alberto Bugarín. "CausalGraphBench: a benchmark for evaluating language models capabilities of causal graph discovery." In <a href="https://aclanthology.org/2025.acl-srw.16.pdf">Proceedings of the 63<sup>rd</sup> Annual Meeting of the Association for Computational Linguistics (Volume 4: Student Research Workshop)</a>, pp. 240-258. 2025.</li>
+<li>Li, Zihao, and Fabrizio Russo. "Leveraging Large Language Models for Causal Discovery: a Constraint-based, Argumentation-driven Approach." <a href="https://arxiv.org/abs/2602.16481">arXiv:2602.16481</a> (2026).</li>
+<li>Sheth, I., Fatemi, B., &amp; Fritz, M. (2025, April). Causalgraph2llm: Evaluating llms for causal queries. In <a href="https://aclanthology.org/2025.findings-naacl.110.pdf">Findings of the Association for Computational Linguistics: NAACL 2025</a> (pp. 2076-2098).</li>
+<li>Batool, A., Qiu, Z., Carty, C. P., Schwartz, M., &amp; Liew, A. W. C. (2026). Schema-Guided LLM Verification and Conflict Resolution between LLM-Based and Data-Driven Causal Discovery. <a href="https://arxiv.org/abs/2611.37328">arXiv:2611.37328</a>.</li>
+<li>Dong, Y., Jiang, X., Liu, H., Jin, Z., Gu, B., Yang, M., &amp; Li, G. (2024, August). Generalization or memorization: Data contamination and trustworthy evaluation for large language models. In <a href="https://aclanthology.org/2024.findings-acl.716.pdf">Findings of the Association for Computational Linguistics: ACL 2024</a> (pp. 12039-12050).</li>
+<li>Nourbakhsh, E., Sirjani, M. S., Mousavi, A., Nguyen, K., Quarles, J., Xie, M., &amp; Slavin, R. (2026, July). Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods. In <a href="https://aclanthology.org/2026.gem-main.50.pdf">Proceedings of the Fifth Workshop on Generation, Evaluation and Metrics (GEM)</a> (pp. 518-539).</li>
+<li>Kıcıman, Ness, Sharma and Tan (2023), <em>Causal Reasoning and Large Language
+  Models: Opening a New Frontier for Causality</em>, TMLR -
+  <a href="https://arxiv.org/abs/2305.00050">arXiv:2305.00050</a></li>
+<li>Zečević, Willig, Dhami and Kersting (2023), <em>Causal Parrots: Large Language
+  Models May Talk Causality But Are Not Causal</em>, TMLR -
+  <a href="https://arxiv.org/abs/2308.13067">arXiv:2308.13067</a></li>
+<li>Jin et al. (2024), <em>Can Large Language Models Infer Causation from
+  Correlation?</em>, ICLR 2024 - <a href="https://arxiv.org/abs/2306.05836">arXiv:2306.05836</a></li>
+<li>The <a href="https://www.bnlearn.com/bnrepository/">bnlearn Bayesian Network Repository</a>,
+  which distributes the classic benchmarks and their data</li>
+</ul>
+<p>Further papers are added to the paper library as they are read. To place this
+page in context, start from
+<a href="../">LLM integration in causal discovery</a> and
+<a href="../../">what causal discovery is</a>.</p>
 
 
 
@@ -1900,7 +1816,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: LLMs in Causal Discovery">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1910,20 +1826,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Home
+                LLMs in Causal Discovery
               </div>
             </div>
           </a>
         
         
           
-          <a href="causal-discovery/" class="md-footer__link md-footer__link--next" aria-label="Next: Causal Discovery">
+          <a href="../../../../projects/" class="md-footer__link md-footer__link--next" aria-label="Next: Projects Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Causal Discovery
+                Projects Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1994,12 +1910,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="../javascripts/mathjax.js"></script>
+        <script src="../../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       

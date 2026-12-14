@@ -218,7 +218,7 @@ def integrated_confidence(statistical_score, llm_confidence, domain_knowledge_st
 ## Current Challenges
 
 ### 1. Hallucination and Reliability
-LLMs can generate plausible but incorrect causal relationships, requiring careful validation.
+LLMs can generate plausible but incorrect causal relationships, requiring careful validation. A more specific threat is that a model may recall a published benchmark rather than reason about the data; see [benchmark leakage](benchmark-leakage.md).
 
 ### 2. Context Length Limitations
 Large causal graphs may exceed LLM context windows, requiring summarization or chunking strategies.

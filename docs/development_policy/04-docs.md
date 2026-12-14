@@ -14,3 +14,6 @@ paths:
 - **Policy Documents**: The umbrella `docs/development_policy/` files are the
   single source of truth for engineering standards. Package documentation must
   reference them rather than restating their contents.
+- **Umbrella Website**: What this site publishes, its navigation and the
+  MkDocs build check are governed by `06-website.md`; this file governs the
+  words on every page.

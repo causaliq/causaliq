@@ -38,6 +38,8 @@ Follow the documents in order, as they mirror the development lifecycle:
    single-source-of-truth rules.
 6. **[Development Scripts](05-scripts.md)** - the canonical gate, generated
    package copies, provenance and the long-running command protocol.
+7. **[Website](06-website.md)** - what this umbrella site publishes, its
+   navigation and the MkDocs build check.
 
 ## For LLM and Cline Agents
 

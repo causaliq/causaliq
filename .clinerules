@@ -1,8 +1,8 @@
 # CausalIQ Governance Rules
 
-Before planning, coding, writing tests or documentation, or running tests in
-this repository, read and strictly follow the policy files in
-`docs/development_policy/`:
+Before planning, coding, writing tests or documentation, editing the website
+or running tests in this repository, read and strictly follow the policy files
+in `docs/development_policy/`:
 
 - Planning: `docs/development_policy/00-plan.md`
 - Coding: `docs/development_policy/01-code.md`
@@ -10,6 +10,7 @@ this repository, read and strictly follow the policy files in
 - Running: `docs/development_policy/03-test-run.md`
 - Writing Documentation: `docs/development_policy/04-docs.md`
 - Development Scripts: `docs/development_policy/05-scripts.md`
+- Umbrella Website: `docs/development_policy/06-website.md`
 
 ## Primary Guardrail
 

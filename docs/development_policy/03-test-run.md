@@ -59,12 +59,37 @@ python scripts/run_checked.py --log .pytest.log --timeout 3600 -- python -m pyte
 python scripts/run_checked.py --wait --log .pytest.log --timeout 3600
 ```
 
-- Do not use Start-Sleep polling loops to check whether a command has finished.
-- Do not read a command's output file until it is known to have exited.
-- Read the log once, through `--wait --tail`, rather than repeatedly.
+- Wait once, with `--wait`, and read only what it prints; every other
+  form of waiting is polling (see below).
 - For pytest, pass `--junitxml=<path>` when a machine-readable report is
   needed; the file appearing is itself a completion signal.
 - A timeout kills the process tree and reports exit code 124.
 - Clean up temporary PID, exit and log files when the command has finished.
+
+## Waiting is polling, whatever the mechanism
+
+A command is in flight until its exit artefact changes, and waiting on it
+by any other means is polling. A `Start-Sleep` loop, a `Test-Path` or
+`Get-Content` check, an editor or tool "read file" on the log or on
+`<log>.exit`, or re-issuing `--wait` are all the same mistake: they report
+a partial state as if it were a result, and they race a command that is
+still working.
+
+The only permitted sequence is:
+
+1. one launch;
+2. one `run_checked.py --wait --tail <n>`, which blocks until the exit
+   artefact appears and prints the tail;
+3. treat that printed tail and its exit code as the result.
+
+Do not read the log or the artefacts again afterwards. While a command
+runs they are its working state, not its report.
+
+If a tool wrapper returns before that blocking wait completes, make the
+wait the last action of the turn and continue with work that does not
+depend on the result. Do not re-invoke the wait, and do not read the
+artefacts in the meantime: the invocation already running is still the one
+that will report the outcome.
+
 
 

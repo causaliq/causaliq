@@ -4,14 +4,11 @@ This section provides accessible explanations of the key concepts, methods, and 
 
 ## Core Research Areas
 
-### [Causal Discovery](causal-discovery.md)
+### [Causal Discovery](discovery/index.md)
 Understanding how to uncover causal relationships from observational data, including the fundamental challenges and modern algorithmic approaches.
 
-### [Bayesian Networks](bayesian-networks.md)  
+### [Bayesian Networks](pgms/bayesian-networks.md)  
 Graphical models that represent probabilistic relationships between variables, providing a framework for reasoning under uncertainty.
-
-### [LLM Integration](llm-integration.md)
-Novel approaches for combining Large Language Models with traditional statistical methods to enhance causal reasoning and interpretation.
 
 ## Research Philosophy
 

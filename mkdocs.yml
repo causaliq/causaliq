@@ -1,7 +1,7 @@
 site_name: CausalIQ
 site_description: Independent research on causal discovery and Bayesian network structure learning
 site_author: CausalIQ Research
-site_url: https://causaliq.github.io/causaliq
+site_url: https://causaliq.org/
 
 repo_name: causaliq/causaliq
 repo_url: https://github.com/causaliq/causaliq
@@ -33,7 +33,6 @@ theme:
     - navigation.tabs           # Top-level navigation tabs
     - navigation.tabs.sticky    # Sticky navigation tabs
     - navigation.sections       # Group navigation items
-    - navigation.expand         # Expand all sections by default
     - navigation.top            # Back to top button
     - navigation.footer         # Previous/next navigation
     - search.highlight          # Highlight search terms
@@ -50,12 +49,18 @@ extra_css:
 
 nav:
   - Home: index.md
-  - Research:
-    - Research Overview: research/index.md
-    - Causal Discovery: research/causal-discovery.md
-    - Bayesian Networks: research/bayesian-networks.md
-    - LLMs in Causal Discovery: research/llm-integration.md
-  - Projects:
+
+  - Learn:
+    - Acting in an uncertain world: learn/index.md
+    - Models of the World:
+      - Bayesian Networks: learn/pgms/bayesian-networks.md
+    - Causal Discovery: 
+      - What is Causal Discovery?: learn/discovery/index.md
+      - LLMs in Causal Discovery: learn/discovery/llms/index.md
+      - Benchmark Leakage: learn/discovery/llms/benchmark-leakage.md
+
+
+  - Software:
     - Projects Overview: projects/index.md
     - Ecosystem Roadmap: projects/ecosystem_roadmap.md
     - CausalIQ Analysis: projects/analysis.md
@@ -66,22 +71,30 @@ nav:
     - CausalIQ Workflow: projects/workflow.md
     - Zenodo Synchronisation: projects/zenodo.md
     - Ecosystem Architecture: projects/ecosystem_architecture.md
-  - Publications: papers/index.md
+  
+  - Research: papers/index.md
+
   - About: 
     - Dr. Ken Kitson: about/index.md
     - Development Methodology: about/development-methodology.md
     - Branding (in progress): about/logos.md
-  - Development:
-    - Development Policies: development_policy/index.md
-    - Plan Phase: development_policy/00-plan.md
-    - Coding: development_policy/01-code.md
-    - Writing Tests: development_policy/02-test-write.md
-    - Running Tests: development_policy/03-test-run.md
-    - Documentation: development_policy/04-docs.md
-    - Development Scripts: development_policy/05-scripts.md
-    - Shared Tooling Roadmap: roadmap.md
-    - Current task: current_task.md
 
+# Published but deliberately absent from the navigation: the engineering
+# policies (linked from the home, about and projects pages, so their URLs must
+# keep working), the paper library (linked from Learn pages) and the internal
+# working documents. This is a top-level key, a sibling of `nav` - never an
+# item inside `nav`. Patterns are gitignore-style and relative to docs_dir,
+# one per line in a multiline string (MkDocs rejects a YAML list here). Use
+# `exclude_docs` only for pages that must not be published at all. See
+# docs/development_policy/06-website.md.
+not_in_nav: |
+  library/**
+  development_policy/**
+  current_task.md
+  roadmap.md
+
+hooks:
+  - hooks/library.py
 
 plugins:
   - search:

@@ -1,0 +1,39 @@
+# Controlled vocabulary for docs/library entries.
+#
+# This file is the single source of truth for the values used in library front
+# matter; hooks/library.py validates every entry against it on each build.
+# Rules for changing it are in docs/development_policy/06-website.md.
+
+version: 1
+
+tiers:
+  foundation: "Defines a concept or assumption that later work still relies on."
+  method: "A specific algorithm or framework that can be used or compared against."
+  frontier: "Recent work that represents current practice or the state of the art."
+  survey: "A review, benchmark or position paper that maps a field."
+
+topics:
+  causal-discovery: "Learning causal structure from data, knowledge or both."
+  structure-learning: "Algorithms for Bayesian network or DAG structure learning."
+  constraint-based: "Conditional-independence-test-based methods such as PC and FCI."
+  score-based: "Score-and-search methods such as BIC, BDeu, GES and hill climbing."
+  functional-causal-models: "Additive-noise and related functional approaches."
+  latent-variables: "Hidden confounders, selection bias and partial ancestral graphs."
+  llm-priors: "Language models used as a source of causal prior knowledge."
+  evaluation: "Benchmarks, metrics and protocols for evaluating discovery."
+  causal-inference: "Estimating the effects of interventions given a known structure."
+  decision-theory: "Decisions and actions under causal uncertainty."
+  time-series: "Causal discovery for temporal and non-stationary data."
+
+paper_types:
+  - journal-article
+  - conference-paper
+  - preprint
+  - book
+  - thesis
+  - benchmark
+
+review_status:
+  - stub
+  - annotated
+  - reviewed
